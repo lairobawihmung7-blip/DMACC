@@ -1,67 +1,254 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <title>WDV221 Intro Javascript</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WDV221 Intro JavaScript - String and Date Objects</title>
     <style>
-        #container	{
-            width:1028px;
-            margin:auto;
-            background-color:#3CF;	
+        header {
+            margin-bottom: 12px;
         }
 
-        footer p {
-          text-align: center;
+        form {
+            width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            background-color: beige;
+            padding: 10px;
+        }
+
+        .flexContainer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .flexContainer input {
+            width: 300px;
+            margin-bottom: 10px;
+        }
+
+        form section div {
+            margin-bottom: 10px;
+            padding: 2px 6px;
+        }
+
+        footer {
+            text-align: center;
         }
     </style>
-
 </head>
-
-<body onload="initPageDisplay()">
-
-<div id="container">
-
-	<header>
-    	<h1>WDV221 Intro Javascript</h1>
-    	<h2>Skill Test - Implement Page Display functions</h2>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Back to Homework</a>
+        </nav>
     </header>
-    
-    <main>
-        <div id="greetingBlock"></div>
-        
-        <h2>Welcome back! Today is: 11/30/2026 </h2>
-        
-        <h3>Instructions:</h3>
-            <ol>
-              <li>Implement the greeting( ) on this page.
-                <ul>
-                  <li>Use the external JavaScript file to access the function.</li>
-                  <li>The greeting() should start as soon as the page loads.</li>
-                  <li>The output from the greeting() should display in the div element with an id='greetingBlock'.</li>
-                </ul>
-              </li>
-              <li>Display today's date in the h2 element.
-                <ul>
-                  <li>The date should display in the following format: Sunday June 17, 2015</li>
-                  <li>Create/use a function(s) that will display today's date on the page in place of (todays date).</li>
-                  <li>Attach these to this page in an external javascript file.</li>
-                </ul>
-              </li>
-              <li>Update the Copyright statement on the page.
-                <ul>
-                  <li>Implement a Copyright symbol on this page in place of (copyright symbol)</li>
-                  <li>Display the current year in the copyright in place of 'YEAR'.</li>
-                </ul>
-              </li>
-            </ol>
-	</main>
-    
+
+    <h1>WDV221 Intro JavaScript</h1>
+    <h2>JavaScript Objects - String and Date Objects</h2>
+
+    <section class="stringAssignment">
+        <h3>String Object Assignment:</h3>
+        <form id="emailForm" method="post" action="#">
+            <p>
+                <label for="inEmail">Enter an Email Address: </label>
+                <input type="email" name="inEmail" id="inEmail" value="lrhmun@dmacc.edu">
+            </p>
+
+            <p class="flexContainer">
+                <input type="submit" id="btnEmail" value="Display Email Address">
+                <input type="submit" id="btnUsername" value="Display the Username of the Email Address">
+                <input type="submit" id="btnDomain" value="Display the Domain name of the Email Address">
+            </p>
+
+            <section class="flexContainer">
+                <div id="outEmail">Email Address:</div>
+                <div id="outUsername">Username:</div>
+                <div id="outDomain">Domain Name:</div>
+            </section>
+
+            <p style="text-align: center;">
+                <input type="reset" id="btnResetEmail" value="Enter New Email">
+            </p>
+        </form>
+
+        <h3>String Instructions:</h3>
+        <ol>
+            <li>All the functions will use the email input into the form. The field cannot be blank and must be formatted as a valid email address.</li>
+            <li>Create a function that will display the email address on the Email Address: line. Call this function with the Display Email Address button.</li>
+            <li>Create a function that will display just the username portion of the email address on the Username: line. Call this function with the Display UserName button. Example student@dmacc.edu will display 'student'.</li>
+            <li>Create a function that will display just the domain name portion of the mail address on the Domain Name: line. Call this function with the Display Domain name button. Using the above example will display 'dmacc.edu'.</li>
+            <li>If the email address has a top level domain of .edu change the Domain Name display to a light blue background.</li>
+            <li>The "Enter New Email" button should return the form and the display fields to their original values.</li>
+        </ol>
+    </section>
+
+    <section>
+        <h3>Date Object Assignment:</h3>
+        <div>
+            <p>
+                <button type="button" id="btnTodaysDate">Todays Date</button>
+                <span id="outTodaysDate"></span>
+            </p>
+        </div>
+        <p>
+            <button type="button" id="btnFriendlyDate">Friendly Date</button>
+            Today is: <span id="outFriendlyDate"></span>
+        </p>
+        <div>
+            <p>
+                <button type="button" id="btnResetDate">Reset Date Examples</button>
+            </p>
+        </div>
+
+        <h3>Date Instructions:</h3>
+        <p>1. Create a function called formatMMDDYYYY(inputDate)</p>
+        <ol>
+            <li>the function will accept an input parameter that is a <b>date object</b></li>
+            <li>use the methods of the Date object to get the month, date and year from the input date object</li>
+            <li>concatenate the pieces together to format the string mm/dd/yyyy</li>
+            <li>return the formatted string</li>
+        </ol>
+        <p>Display todays date next to the Todays Date button using the formatMMDDYYYY().</p>
+        <p>The Reset Date Examples should call a function to clear the date examples.</p>
+        <p>2. Create a function called friendlyDate(inputDate)</p>
+        <ol>
+            <li>the function will accept a date object as input</li>
+            <li>it will produce and return a string formatted like "Saturday, December 18, 2023" (use methods in the Date object to convert the output)</li>
+        </ol>
+        <p>Display todays date when you click the Friendly Date button using the friendlyDate().</p>
+    </section>
+
+    <section>
+        <p>3. Create a JavaScript function that will always display the current year in the Copyright statement of the footer.</p>
+    </section>
+
     <footer>
-        <p>Copyright(copyright symbol)YEAR DMACC All rights reserved</p>
+        <p id="copyrightText">Copyright &copy; 2026 DMACC All rights reserved.</p>
     </footer>
 
-</div>
+    <script>
+        const dom = {
+            form: document.getElementById("emailForm"),
+            emailInput: document.getElementById("inEmail"),
+            outEmail: document.getElementById("outEmail"),
+            outUsername: document.getElementById("outUsername"),
+            outDomain: document.getElementById("outDomain"),
+            btnTodaysDate: document.getElementById("btnTodaysDate"),
+            btnFriendlyDate: document.getElementById("btnFriendlyDate"),
+            btnResetDate: document.getElementById("btnResetDate"),
+            outTodaysDate: document.getElementById("outTodaysDate"),
+            outFriendlyDate: document.getElementById("outFriendlyDate"),
+            copyrightText: document.getElementById("copyrightText")
+        };
 
-<script src="pageDisplayFunctions.js"></script>
+        function readEmail() {
+            const value = dom.emailInput.value.trim();
+            const validPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!value || !validPattern.test(value)) {
+                alert("Please enter a valid email address (for example, lrhmun@dmacc.edu).");
+                dom.emailInput.focus();
+                return null;
+            }
+
+            const [username, domain] = value.split("@");
+            return { full: value, username, domain };
+        }
+
+        function displayEmailAddress() {
+            const parts = readEmail();
+            if (parts) {
+                dom.outEmail.textContent = `Email Address: ${parts.full}`;
+            }
+        }
+
+        function displayUsername() {
+            const parts = readEmail();
+            if (parts) {
+                dom.outUsername.textContent = `Username: ${parts.username}`;
+            }
+        }
+
+        function displayDomainName() {
+            const parts = readEmail();
+            if (parts) {
+                dom.outDomain.textContent = `Domain Name: ${parts.domain}`;
+                dom.outDomain.style.backgroundColor = parts.domain.toLowerCase().endsWith(".edu")
+                    ? "lightblue"
+                    : "";
+            }
+        }
+
+        function resetEmailFields() {
+            dom.emailInput.value = "";
+            dom.outEmail.textContent = "Email Address:";
+            dom.outUsername.textContent = "Username:";
+            dom.outDomain.textContent = "Domain Name:";
+            dom.outDomain.style.backgroundColor = "";
+        }
+
+        function formatMMDDYYYY(inputDate) {
+            const mm = String(inputDate.getMonth() + 1).padStart(2, "0");
+            const dd = String(inputDate.getDate()).padStart(2, "0");
+            const yyyy = inputDate.getFullYear();
+            return `${mm}/${dd}/${yyyy}`;
+        }
+
+        function friendlyDate(inputDate) {
+            return inputDate.toLocaleDateString("en-US", {
+                weekday: "long",
+                month: "long",
+                day: "numeric",
+                year: "numeric"
+            });
+        }
+
+        function displayTodaysDate() {
+            dom.outTodaysDate.textContent = formatMMDDYYYY(new Date());
+        }
+
+        function displayFriendlyDate() {
+            dom.outFriendlyDate.textContent = friendlyDate(new Date());
+        }
+
+        function clearDateExamples() {
+            dom.outTodaysDate.textContent = "";
+            dom.outFriendlyDate.textContent = "";
+        }
+
+        function updateCopyright() {
+            const year = new Date().getFullYear();
+            dom.copyrightText.innerHTML = `Copyright &copy; ${year} DMACC All rights reserved.`;
+        }
+
+        dom.form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const actions = {
+                btnEmail: displayEmailAddress,
+                btnUsername: displayUsername,
+                btnDomain: displayDomainName
+            };
+            const handler = event.submitter && actions[event.submitter.id];
+            if (handler) {
+                handler();
+            }
+        });
+
+        dom.form.addEventListener("reset", () => {
+            setTimeout(resetEmailFields, 0);
+        });
+
+        dom.btnTodaysDate.addEventListener("click", displayTodaysDate);
+        dom.btnFriendlyDate.addEventListener("click", displayFriendlyDate);
+        dom.btnResetDate.addEventListener("click", clearDateExamples);
+
+        window.addEventListener("DOMContentLoaded", () => {
+            updateCopyright();
+            displayTodaysDate();
+            displayFriendlyDate();
+        });
+    </script>
 </body>
 </html>
