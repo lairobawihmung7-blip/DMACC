@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WDV221 Intro Javascript - Skill Test Preferences</title>
+</head>
+<body>
+  <h1>WDV221 Intro Javascript</h1>
+  <h2>Skill Test - Setting Preferences</h2>
+
+  <h3>Instructions: Change background colors:</h3>
+  <ol>
+    <li>Modify the page as needed to change the background color when a different color is selected.</li>
+    <li>Use the changeColor( ) function to change the background color when a button is selected.</li>
+  </ol>
+
+  <p>Choose your background color:</p>
+  <div>
+    <label>
+      <input type="radio" name="bgColor" value="red" onclick="changeColor(this.value)" />
+      Red
+    </label><br />
+    <label>
+      <input type="radio" name="bgColor" value="green" onclick="changeColor(this.value)" />
+      Green
+    </label><br />
+    <label>
+      <input type="radio" name="bgColor" value="blue" onclick="changeColor(this.value)" />
+      Blue
+    </label>
+  </div>
+
+  <h3>Instructions: Change font selection:</h3>
+  <ol>
+    <li>Create an array called pageFonts that contains at least three fonts.</li>
+    <li>Use javascript to populate a drop down list of available fonts.</li>
+    <li>Create a function that will allow the user to select the font of their choice. Once selected, all text on the page will change to the selected font.</li>
+  </ol>
+
+  <p>
+    <label for="fontDropdown">Choose your font:</label>
+    <select id="fontDropdown" onchange="changeFont(this.value)">
+      <option value="">-- Select a Font --</option>
+    </select>
+  </p>
+
+  <script>
+    // Create the pageFonts array with at least three fonts
+    const pageFonts = [
+      "Arial, sans-serif",
+      "Georgia, serif",
+      "Courier New, monospace",
+      "Trebuchet MS, sans-serif",
+      "Times New Roman, serif"
+    ];
+
+    // Change background color using the changeColor() function
+    function changeColor(selectedColor) {
+      document.body.style.backgroundColor = selectedColor;
+    }
+
+    // Populate the dropdown list using JavaScript and pageFonts[]
+    function populateFontDropdown() {
+      const dropdown = document.getElementById("fontDropdown");
+      if (!dropdown) return;
+
+      pageFonts.forEach((font) => {
+        const option = document.createElement("option");
+        option.value = font;
+        option.textContent = font;
+        dropdown.appendChild(option);
+      });
+    }
+
+    // Change all text on the page to the selected font
+    function changeFont(selectedFont) {
+      document.body.style.fontFamily = selectedFont || "";
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      populateFontDropdown();
+    });
+  </script>
+</body>
+</html>
