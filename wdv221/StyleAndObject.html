@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WDV221 Style Object Assignment</title>
+</head>
+<body>
+  <h1>WDV221 Intro Javascript</h1>
+  <h3>Style Object - CSS Interactions</h3>
+
+  <p>Please modify this page to create the following Dynamic HTML effects.</p>
+
+  <p id="p1">1. Click this paragraph to change the font color to red.</p>
+
+  <p id="p2">2. Mouseover this paragraph to center the H3 element containing "CSS Interactions".</p>
+
+  <p id="p3">3. Click the button to left align the H3 element.</p>
+  <button type="button" id="btnLeftAlign">Submit</button>
+
+  <p id="p4">4. Mouseover this paragraph to change the font to a font of you choice.</p>
+
+  <p id="p5">5. Click on this paragraph to return the font to the default font.</p>
+
+  <p id="p6">6. Click on the button to make the word <span id="saleWord">SALE</span> font size 24.</p>
+  <button type="button" id="btnSaleLarge">Submit</button>
+
+  <p id="p7">7. Click on the button to return the word to its original size.</p>
+  <button type="button" id="btnSaleReset">Submit</button>
+
+  <p id="p8">8. Use an event handler of your choice on this paragraph to make the paragraph background color yellow.</p>
+
+  <p id="p9">9. Use an onclick event to hide the Frog image shown below.</p>
+
+  <p id="p10">10. Use the following button to make the Frog image shown below reappear.</p>
+  <button type="button" id="btnShowFrog">Submit</button>
+
+  <p id="p11">11. Mouseover the Frog image to make its height and width double its original size.</p>
+
+  <p id="p12">12. Use a click event on the Frog image to make it return to original size.</p>
+
+  <p id="p13">13. Double click on this paragraph to place a border around this paragraph.</p>
+
+  <p id="p14">14. Use an event handler of your choice to remove the border from the previous paragraph.</p>
+
+  <p id="p15">15. Mouseover this paragraph to turn its background color to green. When you mouseoff the paragraph return it to its normal color.</p>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const headingCSS = Array.from(document.querySelectorAll("h3")).find((el) =>
+        el.textContent.includes("CSS Interactions")
+      );
+      const saleWord = document.getElementById("saleWord");
+
+      const p1 = document.getElementById("p1");
+      const p2 = document.getElementById("p2");
+      const btnLeftAlign = document.getElementById("btnLeftAlign");
+      const p4 = document.getElementById("p4");
+      const p5 = document.getElementById("p5");
+      const btnSaleLarge = document.getElementById("btnSaleLarge");
+      const btnSaleReset = document.getElementById("btnSaleReset");
+      const p8 = document.getElementById("p8");
+      const p13 = document.getElementById("p13");
+      const p14 = document.getElementById("p14");
+      const p15 = document.getElementById("p15");
+
+      // 1. Click paragraph -> red font color
+      if (p1) {
+        p1.addEventListener("click", () => {
+          p1.style.color = "red";
+        });
+      }
+
+      // 2. Mouseover paragraph -> center H3 ("CSS Interactions")
+      if (p2 && headingCSS) {
+        p2.addEventListener("mouseover", () => {
+          headingCSS.style.textAlign = "center";
+        });
+      }
+
+      // 3. Click button -> left align H3
+      if (btnLeftAlign && headingCSS) {
+        btnLeftAlign.addEventListener("click", () => {
+          headingCSS.style.textAlign = "left";
+        });
+      }
+
+      // 4. Mouseover paragraph -> change font
+      if (p4) {
+        p4.addEventListener("mouseover", () => {
+          p4.style.fontFamily = "Georgia, serif";
+        });
+      }
+
+      // 5. Click paragraph -> return to default font
+      if (p5) {
+        p5.addEventListener("click", () => {
+          p5.style.fontFamily = "";
+        });
+      }
+
+      // 6. Click button -> make word SALE font size 24px
+      if (btnSaleLarge && saleWord) {
+        btnSaleLarge.addEventListener("click", () => {
+          saleWord.style.fontSize = "24px";
+        });
+      }
+
+      // 7. Click button -> return word SALE to original size
+      if (btnSaleReset && saleWord) {
+        btnSaleReset.addEventListener("click", () => {
+          saleWord.style.fontSize = "";
+        });
+      }
+
+      // 8. Event handler on paragraph -> background color yellow
+      if (p8) {
+        p8.addEventListener("click", () => {
+          p8.style.backgroundColor = "yellow";
+        });
+      }
+
+      // 13. Double click on paragraph -> place a border around it
+      if (p13) {
+        p13.addEventListener("dblclick", () => {
+          p13.style.border = "2px solid black";
+        });
+      }
+
+      // 14. Remove the border from the previous paragraph (#p13)
+      if (p14 && p13) {
+        p14.addEventListener("click", () => {
+          p13.style.border = "";
+        });
+      }
+
+      // 15. Mouseover paragraph -> green background; mouseout -> normal color
+      if (p15) {
+        const normalBg = p15.style.backgroundColor || "";
+        p15.addEventListener("mouseover", () => {
+          p15.style.backgroundColor = "green";
+        });
+        p15.addEventListener("mouseout", () => {
+          p15.style.backgroundColor = normalBg;
+        });
+      }
+    });
+  </script>
+</body>
+</html>
