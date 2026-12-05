@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12-1: JavaScript Objects &amp; JSON</title>
+</head>
+<body>
+  <h1>Book Catalog &amp; Student Discount Prices</h1>
+  <div id="output"></div>
+
+  <script>
+    // Source data arrays from assignment
+    let bookTitles = ["Beginning Javascript", "Logic with ES6", "Javascript Ojbects Made Easy"];
+    let bookPrices = [19.99, 29.49, 999.99];
+    let bookAuthor = ["Smith", "Johson-Parker", "Westin "];
+
+    // Part 1: Create bookA, bookB, bookC using object literals
+    const bookA = {
+      book_title: bookTitles[0],
+      book_author: bookAuthor[0],
+      book_price: bookPrices[0],
+      studentDiscountPrice: function () {
+        const discounted = this.book_price * 0.8;
+        return "$" + discounted.toFixed(2);
+      }
+    };
+
+    const bookB = {
+      book_title: bookTitles[1],
+      book_author: bookAuthor[1],
+      book_price: bookPrices[1],
+      studentDiscountPrice: function () {
+        const discounted = this.book_price * 0.8;
+        return "$" + discounted.toFixed(2);
+      }
+    };
+
+    const bookC = {
+      book_title: bookTitles[2],
+      book_author: bookAuthor[2],
+      book_price: bookPrices[2],
+      studentDiscountPrice: function () {
+        const discounted = this.book_price * 0.8;
+        return "$" + discounted.toFixed(2);
+      }
+    };
+
+    // Display each book object on the console
+    console.log("bookA:", bookA);
+    console.log("bookB:", bookB);
+    console.log("bookC:", bookC);
+
+    // Create booksArrayObject containing an array of the book objects
+    const booksArrayObject = {
+      books: [bookA, bookB, bookC]
+    };
+
+    // Display booksArrayObject on the web page using a loop
+    const outputDiv = document.getElementById("output");
+    let htmlOutput = "";
+
+    for (let i = 0; i < booksArrayObject.books.length; i++) {
+      const currentBook = booksArrayObject.books[i];
+      htmlOutput += `
+        <div>
+          <p><strong>Title:</strong> ${currentBook.book_title}</p>
+          <p><strong>Author:</strong> ${currentBook.book_author.trim()}</p>
+          <p><strong>Regular Price:</strong> $${currentBook.book_price.toFixed(2)}</p>
+          <p><strong>Student Discount Price (20% off):</strong> ${currentBook.studentDiscountPrice()}</p>
+        </div>
+        <hr>
+      `;
+    }
+
+    outputDiv.innerHTML = htmlOutput;
+
+    // Part 2: Convert objects to JSON strings and log both JS and JSON to console
+    const bookAJSON = JSON.stringify(bookA);
+    console.log("bookA (JS Object):", bookA);
+    console.log("bookAJSON (JSON):", bookAJSON);
+
+    const booksArrayJSON = JSON.stringify(booksArrayObject);
+    console.log("booksArrayObject (JS Object):", booksArrayObject);
+    console.log("booksArrayJSON (JSON):", booksArrayJSON);
+  </script>
+</body>
+</html>
