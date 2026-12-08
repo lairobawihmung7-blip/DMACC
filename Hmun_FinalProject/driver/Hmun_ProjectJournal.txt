@@ -1,5 +1,4 @@
-Hmun, Java, Fall 2026
-
-11/16/2026:
-1. Outline the classes and methods for the Music and Songs manager.
-2. Write the initial Song class and test the console menu loop.
+12/07/2026:
+1. Added SubscriptionPlan and StreamingBundle classes and pushed progress updates to GitHub.
+2. Reviewed code structure and plans for organizing packages and separating file I/O.
+Question: How should I structure my classes, packages, and methods to avoid code smells when I separate file I/O from the driver class?
