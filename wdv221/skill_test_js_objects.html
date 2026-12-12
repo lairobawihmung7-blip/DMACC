@@ -4,8 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Skill Test - Javascript Objects</title>
-  <!-- Attach external data script file here once unzipped, e.g.: -->
+  <!-- Include your unzipped external data file before the main script, e.g.: -->
   <!-- <script src="productData.js"></script> -->
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      max-width: 760px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .product-entry {
+      margin-bottom: 1rem;
+    }
+    .back-link {
+      margin-top: 2rem;
+    }
+  </style>
 </head>
 <body>
   <h1>Skill Test - Create and Display Javascript Objects</h1>
@@ -14,17 +29,19 @@
   <h3>EXAMPLE OUTPUT</h3>
   <div id="exampleOutput">
     <p>Number of Products in Product List: 1</p>
-    <p>
+    <div class="product-entry">
       Product: Standard Keyboard<br>
       Product Number: std-key<br>
       Product Wholesale Price: $11.90<br>
       Product Suggested Retail Price: $19.87
-    </p>
+    </div>
   </div>
 
   <h3>PROJECT OUTPUT</h3>
   <p id="productCount">Number of Products in Product List: 0</p>
   <div id="productOutput"></div>
+
+  <p class="back-link"><a href="index.html">Back to WDV221 Homework Page</a></p>
 
   <script>
     const usdFormatter = new Intl.NumberFormat("en-US", {
@@ -32,7 +49,12 @@
       currency: "USD"
     });
 
-    // Align constructor parameters, property names, and method names with the template comments
+    function formatUSD(value) {
+      const numeric = Number(value);
+      return Number.isFinite(numeric) ? usdFormatter.format(numeric) : "$0.00";
+    }
+
+    // Match exact property and method names required by the comments in the template file
     class Product {
       constructor(productName, productNumber, wholesalePrice, retailPrice) {
         this.productName = productName;
@@ -41,41 +63,51 @@
         this.retailPrice = Number(retailPrice);
       }
 
-      formatWholesalePrice() {
-        return usdFormatter.format(this.wholesalePrice);
+      getWholesalePriceUSD() {
+        return formatUSD(this.wholesalePrice);
       }
 
-      formatRetailPrice() {
-        return usdFormatter.format(this.retailPrice);
+      getRetailPriceUSD() {
+        return formatUSD(this.retailPrice);
       }
     }
 
+    // Populate productList from your external script's data array using the template's property names
     const productList = [
       new Product("Standard Keyboard", "std-key", 11.90, 19.87)
-      // Populate from your external data array using the exact property/method names from the template comments
     ];
 
-    const countEl = document.getElementById("productCount");
-    const outputDiv = document.getElementById("productOutput");
+    function renderProductList(products) {
+      const countElement = document.getElementById("productCount");
+      const outputElement = document.getElementById("productOutput");
 
-    countEl.textContent = `Number of Products in Product List: ${productList.length}`;
+      if (countElement) {
+        countElement.textContent = `Number of Products in Product List: ${products.length}`;
+      }
 
-    let outputHtml = "";
-    for (let i = 0; i < productList.length; i++) {
-      const product = productList[i];
-      outputHtml += `
-        <p>
+      if (!outputElement) return;
+
+      const fragment = document.createDocumentFragment();
+
+      products.forEach((product) => {
+        const block = document.createElement("div");
+        block.className = "product-entry";
+        block.innerHTML = `
           Product: ${product.productName}<br>
           Product Number: ${product.productNumber}<br>
-          Product Wholesale Price: ${product.formatWholesalePrice()}<br>
-          Product Suggested Retail Price: ${product.formatRetailPrice()}
-        </p>
-      `;
+          Product Wholesale Price: ${product.getWholesalePriceUSD()}<br>
+          Product Suggested Retail Price: ${product.getRetailPriceUSD()}
+        `;
+        fragment.appendChild(block);
+      });
+
+      outputElement.replaceChildren(fragment);
     }
-    outputDiv.innerHTML = outputHtml;
+
+    renderProductList(productList);
 
     if (productList.length > 0) {
-      console.log(JSON.stringify(productList[0], null, 2));
+      console.log("Product JSON:", JSON.stringify(productList[0], null, 2));
     }
   </script>
 </body>
