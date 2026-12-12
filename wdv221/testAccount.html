@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13-1: Create an Object from a Class</title>
+  <script src="BankAccount.js"></script>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #1f2328;
+    }
+    .card {
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      background: #ffffff;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+    input, select, button {
+      padding: 0.45rem 0.65rem;
+      font-size: 0.95rem;
+    }
+    button {
+      cursor: pointer;
+    }
+    .status-msg {
+      margin-top: 0.6rem;
+      font-weight: 600;
+    }
+    .error {
+      color: #cf222e;
+    }
+    .success {
+      color: #1a7f37;
+    }
+  </style>
+</head>
+<body>
+  <h1>13-1: Create an Object from a Class</h1>
+
+  <section id="accountSummary" class="card"></section>
+
+  <section class="card">
+    <h2>Record a Transaction</h2>
+    <form id="txForm">
+      <div class="row">
+        <label for="txType">Type:</label>
+        <select id="txType">
+          <option value="D">Deposit (D)</option>
+          <option value="W">Withdraw (W)</option>
+        </select>
+
+        <label for="txAmount">Amount:</label>
+        <input type="number" id="txAmount" step="0.01" min="0.01" placeholder="e.g. 75.00" required>
+
+        <label for="txDate">Date (mm/dd/yyyy):</label>
+        <input type="text" id="txDate" placeholder="12/12/2026">
+
+        <button type="submit">Submit Transaction</button>
+      </div>
+      <p id="txStatus" class="status-msg"></p>
+    </form>
+  </section>
+
+  <section id="transactionLog" class="card"></section>
+
+  <p><a href="index.html">Back to WDV221 Homework Page</a></p>
+
+  <script>
+    const usdFormatter = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD"
+    });
+
+    const account = new BankAccount(500);
+    account.accountName = "Bawi Checking";
+    account.accountNumber = "ACC-2026";
+
+    // Required initial transactions ("D" and "W")
+    account.deposit(250, "12/10/2026");
+    account.withdraw(120, "12/12/2026");
+
+    const summaryEl = document.getElementById("accountSummary");
+    const logEl = document.getElementById("transactionLog");
+    const formEl = document.getElementById("txForm");
+    const statusEl = document.getElementById("txStatus");
+
+    function renderUI() {
+      const [name, number, currentBal] = account.accountInfo();
+      const txList = account.accountTransactions;
+
+      const totalDeposits = txList
+        .filter((t) => t.type === "D")
+        .reduce((sum, t) => sum + t.amount, 0);
+
+      const totalWithdrawals = txList
+        .filter((t) => t.type === "W")
+        .reduce((sum, t) => sum + t.amount, 0);
+
+      summaryEl.innerHTML = `
+        <h2>Account Summary</h2>
+        <p><strong>Account Name:</strong> ${name}</p>
+        <p><strong>Account Number:</strong> ${number}</p>
+        <p><strong>Current Balance (balance()):</strong> ${usdFormatter.format(account.balance())}</p>
+        <p><strong>accountInfo():</strong> [${name}, ${number}, ${currentBal}]</p>
+        <p><strong>Totals:</strong> Deposits ${usdFormatter.format(totalDeposits)} | Withdrawals ${usdFormatter.format(totalWithdrawals)}</p>
+      `;
+
+      const itemsHtml = txList
+        .map(
+          (tx, idx) =>
+            `<li>#${idx + 1} — Type: <strong>${tx.type}</strong> | Numeric Amount: <code>${tx.amount}</code> (${usdFormatter.format(tx.amount)}) | Date: ${tx.date}</li>`
+        )
+        .join("");
+
+      logEl.innerHTML = `
+        <h2>Transaction History (${txList.length})</h2>
+        <ul>${itemsHtml}</ul>
+      `;
+    }
+
+    formEl.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const type = document.getElementById("txType").value;
+      const rawAmount = document.getElementById("txAmount").value;
+      const rawDate = document.getElementById("txDate").value.trim();
+
+      const result = type === "D"
+        ? account.deposit(rawAmount, rawDate || undefined)
+        : account.withdraw(rawAmount, rawDate || undefined);
+
+      if (!result.ok) {
+        statusEl.textContent = result.message;
+        statusEl.className = "status-msg error";
+        return;
+      }
+
+      statusEl.textContent = `Recorded ${type === "D" ? "deposit" : "withdrawal"} of ${usdFormatter.format(Number(rawAmount))}.`;
+      statusEl.className = "status-msg success";
+      formEl.reset();
+      renderUI();
+    });
+
+    renderUI();
+  </script>
+</body>
+</html>
