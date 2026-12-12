@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Test - Javascript Objects</title>
+  <!-- Attach external data script file here once unzipped, e.g.: -->
+  <!-- <script src="productData.js"></script> -->
+</head>
+<body>
+  <h1>Skill Test - Create and Display Javascript Objects</h1>
+  <h2>Product Inventory List</h2>
+
+  <h3>EXAMPLE OUTPUT</h3>
+  <div id="exampleOutput">
+    <p>Number of Products in Product List: 1</p>
+    <p>
+      Product: Standard Keyboard<br>
+      Product Number: std-key<br>
+      Product Wholesale Price: $11.90<br>
+      Product Suggested Retail Price: $19.87
+    </p>
+  </div>
+
+  <h3>PROJECT OUTPUT</h3>
+  <p id="productCount">Number of Products in Product List: 0</p>
+  <div id="productOutput"></div>
+
+  <script>
+    const usdFormatter = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD"
+    });
+
+    // Align constructor parameters, property names, and method names with the template comments
+    class Product {
+      constructor(productName, productNumber, wholesalePrice, retailPrice) {
+        this.productName = productName;
+        this.productNumber = productNumber;
+        this.wholesalePrice = Number(wholesalePrice);
+        this.retailPrice = Number(retailPrice);
+      }
+
+      formatWholesalePrice() {
+        return usdFormatter.format(this.wholesalePrice);
+      }
+
+      formatRetailPrice() {
+        return usdFormatter.format(this.retailPrice);
+      }
+    }
+
+    const productList = [
+      new Product("Standard Keyboard", "std-key", 11.90, 19.87)
+      // Populate from your external data array using the exact property/method names from the template comments
+    ];
+
+    const countEl = document.getElementById("productCount");
+    const outputDiv = document.getElementById("productOutput");
+
+    countEl.textContent = `Number of Products in Product List: ${productList.length}`;
+
+    let outputHtml = "";
+    for (let i = 0; i < productList.length; i++) {
+      const product = productList[i];
+      outputHtml += `
+        <p>
+          Product: ${product.productName}<br>
+          Product Number: ${product.productNumber}<br>
+          Product Wholesale Price: ${product.formatWholesalePrice()}<br>
+          Product Suggested Retail Price: ${product.formatRetailPrice()}
+        </p>
+      `;
+    }
+    outputDiv.innerHTML = outputHtml;
+
+    if (productList.length > 0) {
+      console.log(JSON.stringify(productList[0], null, 2));
+    }
+  </script>
+</body>
+</html>
