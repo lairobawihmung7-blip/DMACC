@@ -1,6 +1,8 @@
+<!DOCTYPE html>
 <html>
 
 	<head>
+		<meta charset="UTF-8">
 		<title>WDV221 Intro Javascript</title>
 		
 		<script src="productData.js"></script>
@@ -34,43 +36,51 @@
 
 			const productList = [];
 
-			productNames.forEach((name, index) => {
-				const productItem = new Product(
-					name,
-					productNumbers[index],
-					productManPrices[index]
-				);
-				productList.push(productItem);
-			});
+			if (typeof productNames !== "undefined" && Array.isArray(productNames)) {
+				for (let i = 0; i < productNames.length; i++) {
+					const productItem = new Product(
+						productNames[i],
+						productNumbers[i],
+						productManPrices[i]
+					);
+					productList.push(productItem);
+				}
 
-			const sampleProductJSON = JSON.stringify(productList[0]);
-			console.log(sampleProductJSON);
+				if (productList.length > 0) {
+					console.log(JSON.stringify(productList[0]));
+				}
+			}
 
-			document.addEventListener("DOMContentLoaded", () => {
-				document.getElementById("productCount").textContent = productList.length;
+			document.addEventListener("DOMContentLoaded", function () {
+				const countElement = document.getElementById("productCount");
+				if (countElement) {
+					countElement.textContent = productList.length;
+				}
 
 				const displayContainer = document.querySelector(".productDisplay");
-				let htmlContent = "";
+				if (displayContainer) {
+					let htmlContent = "";
 
-				productList.forEach((product) => {
-					htmlContent += `
-						<p>
-							Product: ${product.prod_name}<br>
-							Product Number: ${product.prod_number}<br>
-							Product Wholesale Price: ${usdCurrency.format(product.prod_manufacture_price)}<br>
-							Product Suggested Retail Price: ${usdCurrency.format(product.prod_suggestedRetailPrice())}<br>
-						</p>
-					`;
-				});
+					for (let i = 0; i < productList.length; i++) {
+						const item = productList[i];
+						htmlContent +=
+							"<p>" +
+							"Product: " + item.prod_name + "<br>" +
+							"Product Number: " + item.prod_number + "<br>" +
+							"Product Wholesale Price: " + usdCurrency.format(item.prod_manufacture_price) + "<br>" +
+							"Product Suggested Retail Price: " + usdCurrency.format(item.prod_suggestedRetailPrice()) + "<br>" +
+							"</p>";
+					}
 
-				displayContainer.innerHTML = htmlContent;
+					displayContainer.innerHTML = htmlContent;
+				}
 			});
 		</script>
 	
 	</head>
 	
 	<body>
-		<nav><a href="index.html">Home</a></nav>
+		<p><a href="index.html">Home</a></p>
 		<h1>WDV221 Intro Javascript</h1>
 		<h2>Skill Test - Create and Display Javascript Objects</h2>
 		
@@ -79,10 +89,10 @@
 			<h3>EXAMPLE OUTPUT</h3>
 			<p>Number of Products in Product List: 1</p>
 			<p>
-				Product: Standard Keyboard</br>
+				Product: Standard Keyboard<br>
 				Product Number: std-key<br>
-				Product Wholesale Price: $11.90</br>
-				Product Suggested Retail Price: $19.87</br>
+				Product Wholesale Price: $11.90<br>
+				Product Suggested Retail Price: $19.87<br>
 			</p>
 
 			
