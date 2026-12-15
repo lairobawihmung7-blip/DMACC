@@ -1,0 +1,106 @@
+<html>
+
+	<head>
+		<title>WDV221 Intro Javascript</title>
+		
+		<script src="productData.js"></script>
+		<script>
+			/*			
+			Product objects have the following properties and methods
+				prod_name
+				prod_number
+				prod_manufacture_price
+				prod_suggestedRetailPrice( )	
+					this function will create the suggest retail price of the object
+					to calculate take manufacture_price times 1.67
+			*/
+
+			class Product {
+				constructor(prod_name, prod_number, prod_manufacture_price) {
+					this.prod_name = prod_name;
+					this.prod_number = prod_number;
+					this.prod_manufacture_price = prod_manufacture_price;
+				}
+
+				prod_suggestedRetailPrice() {
+					return this.prod_manufacture_price * 1.67;
+				}
+			}
+
+			const usdCurrency = new Intl.NumberFormat("en-US", {
+				style: "currency",
+				currency: "USD"
+			});
+
+			const productList = [];
+
+			productNames.forEach((name, index) => {
+				const productItem = new Product(
+					name,
+					productNumbers[index],
+					productManPrices[index]
+				);
+				productList.push(productItem);
+			});
+
+			const sampleProductJSON = JSON.stringify(productList[0]);
+			console.log(sampleProductJSON);
+
+			document.addEventListener("DOMContentLoaded", () => {
+				document.getElementById("productCount").textContent = productList.length;
+
+				const displayContainer = document.querySelector(".productDisplay");
+				let htmlContent = "";
+
+				productList.forEach((product) => {
+					htmlContent += `
+						<p>
+							Product: ${product.prod_name}<br>
+							Product Number: ${product.prod_number}<br>
+							Product Wholesale Price: ${usdCurrency.format(product.prod_manufacture_price)}<br>
+							Product Suggested Retail Price: ${usdCurrency.format(product.prod_suggestedRetailPrice())}<br>
+						</p>
+					`;
+				});
+
+				displayContainer.innerHTML = htmlContent;
+			});
+		</script>
+	
+	</head>
+	
+	<body>
+		<nav><a href="index.html">Home</a></nav>
+		<h1>WDV221 Intro Javascript</h1>
+		<h2>Skill Test - Create and Display Javascript Objects</h2>
+		
+		<h2>Product Inventory List</h2>
+		<div>
+			<h3>EXAMPLE OUTPUT</h3>
+			<p>Number of Products in Product List: 1</p>
+			<p>
+				Product: Standard Keyboard</br>
+				Product Number: std-key<br>
+				Product Wholesale Price: $11.90</br>
+				Product Suggested Retail Price: $19.87</br>
+			</p>
+
+			
+			<h3>PROJECT OUTPUT</h3>
+			<p>Number of Products in Product List: <span id="productCount">?</span></p>
+			<div class="productDisplay">
+			</div>
+		
+		</div>
+		<h3>Instructions</h3>
+		<ol>
+			<li>Attach the external script file as the source for your data</li>
+			<li>Using the data provided in the external script file create an array of Product objects called productList. Use the properties/methods defined in the comments to create the Product objects </li>
+			<li>Display the number of objects in the productList array on the page as indicated</li>
+			<li>Use a loop to display the contents of the productList on the page in the div element after the PRODUCT OUTPUT heading</li>
+			<li>The output should follow the same pattern as the example output</li>
+			<li>All prices should be displayed as USD formatted currency</li>
+			<li>Convert one of your Product objects into a JSON formatted object. Display the object in the console</li>
+		</ol>
+	</body>
+</html>
