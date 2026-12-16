@@ -4,31 +4,32 @@
 <meta charset="utf-8">
 <title>WDV221 Intro Javascript - Assignment</title>
 <style>
-body {background-color:beige; }
-#container {width:800px; margin-left: auto; margin-right:auto; background-color:blanchedalmond; padding: 5px; }
-.highlightTitle	{font-family:"Trebuchet MS", Arial, Helvetica, sans-serif; font-style:italic; font-size:14px; text-decoration:underline; color:#096; }
+	body {background-color:beige; }
+	#container {width:800px; margin-left: auto; margin-right:auto; background-color:blanchedalmond; padding: 5px; }
+	.highlightTitle	{font-family:"Trebuchet MS", Arial, Helvetica, sans-serif; font-style:italic; font-size:14px; text-decoration:underline; color:#096; }
 </style>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script>
-$(document).ready(function () {
-	$("form[name='form1']").on("submit", function (event) {
-		event.preventDefault();
+	$(function () {
+		$("input[type='submit']").on("click", function (event) {
+			event.preventDefault();
 
-		const val1 = parseFloat($("#inValue1").val());
-		const val2 = parseFloat($("#inValue2").val());
+			const val1 = parseFloat($("#inValue1").val());
+			const val2 = parseFloat($("#inValue2").val());
 
-		if (Number.isNaN(val1) || Number.isNaN(val2)) {
-			$("#resultsDisplay").text("Please enter valid numbers in both fields.");
-			return;
-		}
+			if (Number.isNaN(val1) || Number.isNaN(val2)) {
+				$("#resultsDisplay").text("Please enter valid numbers in both fields.");
+				return;
+			}
 
-		$("#resultsDisplay").text(val1 + val2);
+			const sum = val1 + val2;
+			$("#resultsDisplay").text(sum);
+		});
+
+		$("#button").on("click", function () {
+			$("#resultsDisplay").text("");
+		});
 	});
-
-	$("#button").on("click", function () {
-		$("#resultsDisplay").text("");
-	});
-});
 </script>
 </head>
 
